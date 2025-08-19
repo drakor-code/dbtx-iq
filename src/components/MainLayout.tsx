@@ -13,12 +13,12 @@ export function MainLayout({ children }: MainLayoutProps) {
 
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full bg-background">
+      <div className="min-h-screen flex w-full bg-background text-foreground">
         <AppSidebar />
         
         <div className="flex-1 flex flex-col">
           {/* Header */}
-          <header className="h-16 border-b bg-white/50 backdrop-blur-sm flex items-center justify-between px-6">
+          <header className="h-16 border-b bg-white/50 flex items-center justify-between px-6">
             <div className={`flex items-center gap-4 ${i18n.language === 'ar' ? 'flex-row-reverse' : ''}`}>
               <SidebarTrigger 
                 className={`${i18n.language === 'ar' ? 'sidebar-trigger-rtl' : ''} z-50 relative`} 
@@ -35,12 +35,12 @@ export function MainLayout({ children }: MainLayoutProps) {
           </header>
 
           {/* Main Content */}
-          <main className="flex-1 p-6">
+          <main className="flex-1 p-6 bg-white">
             {children}
           </main>
 
           {/* Footer */}
-          <footer className="h-12 border-t bg-white/50 backdrop-blur-sm flex items-center justify-center">
+          <footer className="h-12 border-t bg-white/50 flex items-center justify-center">
             <div className="text-xs text-muted-foreground">
               Debt-IQ v1.0 - Powered by Afnan IT Solutions
             </div>

@@ -1,44 +1,12 @@
 import { useTranslation } from 'react-i18next';
-import { useState, useEffect } from 'react';
-import { Users, UserCheck, TrendingUp, TrendingDown, Loader2, AlertCircle } from 'lucide-react';
+import { Users, UserCheck, TrendingUp, TrendingDown } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MainLayout } from '@/components/MainLayout';
-import { mockAPI, DashboardStats } from '@/lib/mock-data';
-import { toast } from 'sonner';
+import { mockDashboardStats } from '@/lib/mock-data';
 
 export default function Dashboard() {
   const { t } = useTranslation();
-  const [dashboardData, setDashboardData] = useState<DashboardStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  // Fetch dashboard data
-  useEffect(() => {
-    const fetchDashboardData = async () => {
-      console.log('Fetching dashboard data...');
-      try {
-        setIsLoading(true);
-        await mockAPI.delay(); // Simulate API delay
-        const result = await mockAPI.getDashboard();
-        console.log('Dashboard API result:', result);
-        setDashboardData(result);
-        setError(null);
-      } catch (err) {
-        console.error('Dashboard fetch error:', err);
-        setError('فشل في جلب بيانات لوحة التحكم');
-        toast.error('فشل في جلب بيانات لوحة التحكم');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchDashboardData();
-  }, []);
-
-  console.log('Dashboard state:', { dashboardData, isLoading, error });
-
-  const summary = dashboardData;
-  console.log('Summary data:', summary);
+  const summary = mockDashboardStats;
 
   const debtCards = [
     {
@@ -51,7 +19,7 @@ export default function Dashboard() {
       subtitle: summary ? `${summary.clientDebts.overdue} متأخر` : '0 متأخر'
     },
     {
-      title: t('dashboard.vendorsDebt') || 'ديون الموردين', 
+      title: t('dashboard.vendorsDebt') || 'ديون الموردين',
       value: summary ? `${summary.vendorDebts.total.toLocaleString('ar-IQ')} د.ع` : '0 د.ع',
       change: summary?.vendorDebts.active > 0 ? `${summary.vendorDebts.active} نشط` : 'ما كو ديون',
       trend: 'down' as const,
@@ -60,31 +28,6 @@ export default function Dashboard() {
       subtitle: summary ? `${summary.vendorDebts.overdue} متأخر` : '0 متأخر'
     }
   ];
-
-  if (isLoading) {
-    console.log('Dashboard is loading...');
-    return (
-      <MainLayout>
-        <div className="flex items-center justify-center h-64">
-          <Loader2 className="h-8 w-8 animate-spin" />
-          <span className="ml-2">جاري تحميل البيانات...</span>
-        </div>
-      </MainLayout>
-    );
-  }
-
-  if (error) {
-    console.error('Dashboard error:', error);
-    toast.error('صار خطأ بتحميل البيانات');
-    return (
-      <MainLayout>
-        <div className="flex items-center justify-center h-64">
-          <AlertCircle className="h-8 w-8 text-destructive" />
-          <span className="ml-2">صار خطأ بتحميل البيانات</span>
-        </div>
-      </MainLayout>
-    );
-  }
 
   return (
     <MainLayout>
